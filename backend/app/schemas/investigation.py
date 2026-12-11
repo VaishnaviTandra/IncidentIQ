@@ -50,6 +50,12 @@ class InvestigationReportResponse(ORMModel):
 
 
 class InvestigationNoteCreate(BaseModel):
+    incident_id: int
+    user_id: int
+    content: str = Field(min_length=1, max_length=10000)
+
+
+class InvestigationNoteUpdate(BaseModel):
     content: str = Field(min_length=1, max_length=10000)
 
 
