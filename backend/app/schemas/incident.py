@@ -6,7 +6,6 @@ from pydantic import BaseModel, Field
 
 from app.enums import IncidentSeverity, IncidentStatus
 from app.schemas.base import ORMModel
-from app.schemas.service import ServiceResponse
 
 
 class IncidentCreate(BaseModel):
@@ -14,7 +13,6 @@ class IncidentCreate(BaseModel):
     description: str | None = None
     severity: IncidentSeverity
     status: IncidentStatus = IncidentStatus.OPEN
-    service_ids: list[int] = Field(default_factory=list)
 
 
 class IncidentUpdate(BaseModel):
@@ -33,4 +31,3 @@ class IncidentResponse(ORMModel):
     status: IncidentStatus
     created_at: datetime
     updated_at: datetime
-    services: list[ServiceResponse] = Field(default_factory=list)
